@@ -1,5 +1,6 @@
 export * from './answers';
 export * from './conjugate';
+export * from './conversation';
 export * from './curriculum';
 export * from './drills';
 export * from './feedback';

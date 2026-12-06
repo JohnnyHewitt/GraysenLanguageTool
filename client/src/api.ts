@@ -1,5 +1,6 @@
 import type {
   CefrLevel,
+  Conversation,
   DrillAnswerRequest,
   DrillAnswerResponse,
   DrillSet,
@@ -24,31 +25,24 @@ export async function getJson<T>(path: string): Promise<T> {
   return parse<T>(await fetch(path), path);
 }
 
-export async function postJson<T>(path: string, body: unknown): Promise<T> {
+async function sendJson<T>(method: 'POST' | 'PUT', path: string, body: unknown): Promise<T> {
   const res = await fetch(path, {
-    method: 'POST',
+    method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
   return parse<T>(res, path);
 }
 
+export const postJson = <T>(path: string, body: unknown) => sendJson<T>('POST', path, body);
+export const putJson = <T>(path: string, body: unknown) => sendJson<T>('PUT', path, body);
+
 export const fetchHealth = () => getJson<HealthResponse>('/api/health');
+
+// Profiles & placement
 export const fetchProfiles = () => getJson<Profile[]>('/api/profiles');
 export const fetchProfile = (id: number) => getJson<Profile>(`/api/profiles/${id}`);
 export const createProfile = (name: string) => postJson<Profile>('/api/profiles', { name });
-export const fetchReviewQueue = (profileId: number) => getJson<ReviewQueue>(`/api/profiles/${profileId}/review`);
-export const submitReview = (profileId: number, cardId: number, answer: string) =>
-  postJson<SubmitAnswerResponse>(`/api/profiles/${profileId}/review/${cardId}`, { answer });
-export async function putJson<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(path, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  return parse<T>(res, path);
-}
-
 export const setLevel = (profileId: number, level: CefrLevel) =>
   putJson<Profile>(`/api/profiles/${profileId}/level`, { level });
 export const fetchPlacementQuestion = (profileId: number, level: CefrLevel, exclude: string[]) =>
@@ -57,11 +51,20 @@ export const fetchPlacementQuestion = (profileId: number, level: CefrLevel, excl
   );
 export const answerPlacement = (profileId: number, questionId: string, choice: string) =>
   postJson<PlacementAnswerResponse>(`/api/profiles/${profileId}/placement/answer`, { questionId, choice });
-export const fetchDrills =(profileId: number) => getJson<DrillSet>(`/api/profiles/${profileId}/drills`);
+
+// Practice
+export const fetchReviewQueue = (profileId: number) => getJson<ReviewQueue>(`/api/profiles/${profileId}/review`);
+export const submitReview = (profileId: number, cardId: number, answer: string) =>
+  postJson<SubmitAnswerResponse>(`/api/profiles/${profileId}/review/${cardId}`, { answer });
+export const fetchDrills = (profileId: number) => getJson<DrillSet>(`/api/profiles/${profileId}/drills`);
 export const submitDrill = (profileId: number, body: DrillAnswerRequest) =>
   postJson<DrillAnswerResponse>(`/api/profiles/${profileId}/drills/answer`, body);
 export const fetchPronunciationItems = (profileId: number) =>
   getJson<{ items: PronunciationItem[] }>(`/api/profiles/${profileId}/pronunciation`);
+export const startConversation = (profileId: number, topic?: string) =>
+  postJson<Conversation>(`/api/profiles/${profileId}/conversations`, { topic });
+export const sendChatMessage = (profileId: number, conversationId: number, text: string) =>
+  postJson<Conversation>(`/api/profiles/${profileId}/conversations/${conversationId}/messages`, { text });
 
 export function describeHealth(health: HealthResponse | null, error: string | null): string {
   if (error) return `Server unreachable: ${error}`;

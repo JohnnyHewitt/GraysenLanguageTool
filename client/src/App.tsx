@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { APP_NAME, CEFR_LEVELS, type CefrLevel, type Profile } from '@glt/shared';
 import { fetchProfile, setLevel } from './api';
+import { ConversationTutor } from './ConversationTutor';
 import { GrammarDrill } from './GrammarDrill';
 import { Placement } from './Placement';
 import { ProfilePicker } from './ProfilePicker';
@@ -8,7 +9,7 @@ import { PronunciationPractice } from './PronunciationPractice';
 import { loadSelectedProfileId, saveSelectedProfileId } from './selectedProfile';
 import { VocabReview } from './VocabReview';
 
-type Screen = 'home' | 'vocab' | 'grammar' | 'speak' | 'placement';
+type Screen = 'home' | 'vocab' | 'grammar' | 'speak' | 'chat' | 'placement';
 
 export function App() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -53,6 +54,7 @@ export function App() {
   else if (screen === 'vocab') content = <VocabReview profile={profile} onDone={home} />;
   else if (screen === 'grammar') content = <GrammarDrill profile={profile} onDone={home} />;
   else if (screen === 'speak') content = <PronunciationPractice profile={profile} onDone={home} />;
+  else if (screen === 'chat') content = <ConversationTutor profile={profile} onDone={home} />;
   else
     content = (
       <section className="card">
@@ -91,6 +93,9 @@ export function App() {
           </button>
           <button type="button" className="primary" onClick={() => setScreen('speak')}>
             Pronunciación
+          </button>
+          <button type="button" className="primary" onClick={() => setScreen('chat')}>
+            Conversación
           </button>
           <button type="button" onClick={() => select(null)}>
             Switch learner
