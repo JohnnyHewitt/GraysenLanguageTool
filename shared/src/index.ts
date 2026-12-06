@@ -1,5 +1,7 @@
 export * from './answers';
+export * from './conjugate';
 export * from './curriculum';
+export * from './drills';
 export * from './feedback';
 export * from './profile';
 export * from './pronunciation';

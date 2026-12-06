@@ -156,6 +156,21 @@ input {
   color: var(--bad);
 }
 
+.conjugation {
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  color: var(--fg);
+}
+
+.conjugation td {
+  padding: 0.15rem 0.75rem 0.15rem 0;
+}
+
+.conjugation tr.highlight td {
+  font-weight: 700;
+  color: inherit;
+}
+
 .actions {
   display: flex;
   gap: 0.5rem;

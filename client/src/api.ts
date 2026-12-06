@@ -1,4 +1,13 @@
-import type { HealthResponse, Profile, PronunciationItem, ReviewQueue, SubmitAnswerResponse } from '@glt/shared';
+import type {
+  DrillAnswerRequest,
+  DrillAnswerResponse,
+  DrillSet,
+  HealthResponse,
+  Profile,
+  PronunciationItem,
+  ReviewQueue,
+  SubmitAnswerResponse,
+} from '@glt/shared';
 
 async function parse<T>(res: Response, path: string): Promise<T> {
   if (!res.ok) {
@@ -28,6 +37,9 @@ export const createProfile = (name: string) => postJson<Profile>('/api/profiles'
 export const fetchReviewQueue = (profileId: number) => getJson<ReviewQueue>(`/api/profiles/${profileId}/review`);
 export const submitReview = (profileId: number, cardId: number, answer: string) =>
   postJson<SubmitAnswerResponse>(`/api/profiles/${profileId}/review/${cardId}`, { answer });
+export const fetchDrills = (profileId: number) => getJson<DrillSet>(`/api/profiles/${profileId}/drills`);
+export const submitDrill = (profileId: number, body: DrillAnswerRequest) =>
+  postJson<DrillAnswerResponse>(`/api/profiles/${profileId}/drills/answer`, body);
 export const fetchPronunciationItems = (profileId: number) =>
   getJson<{ items: PronunciationItem[] }>(`/api/profiles/${profileId}/pronunciation`);
 

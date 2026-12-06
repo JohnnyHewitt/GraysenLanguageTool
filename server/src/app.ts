@@ -1,6 +1,8 @@
 import express from 'express';
 import { buildHealth } from '@glt/shared';
+import type { AiClient } from './ai/types';
 import type { Db } from './db/database';
+import { drillsRouter } from './routes/drills';
 import { profilesRouter } from './routes/profiles';
 import { pronunciationRouter } from './routes/pronunciation';
 import { reviewRouter } from './routes/review';
@@ -8,10 +10,12 @@ import { reviewRouter } from './routes/review';
 export interface AppOptions {
   /** Clock, injectable for tests. */
   now?: () => Date;
+  /** AI provider; null disables AI features (they fall back to rule-based content). */
+  ai?: AiClient | null;
 }
 
 export function createApp(db: Db, options: AppOptions = {}) {
-  const opts: Required<AppOptions> = { now: () => new Date(), ...options };
+  const opts: Required<AppOptions> = { now: () => new Date(), ai: null, ...options };
   const app = express();
   app.use(express.json());
 
@@ -21,6 +25,7 @@ export function createApp(db: Db, options: AppOptions = {}) {
 
   app.use('/api/profiles/:profileId/review', reviewRouter(db, opts));
   app.use('/api/profiles/:profileId/pronunciation', pronunciationRouter(db));
+  app.use('/api/profiles/:profileId/drills', drillsRouter(db, opts.ai));
   app.use('/api/profiles', profilesRouter(db));
 
   return app;
