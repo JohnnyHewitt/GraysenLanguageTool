@@ -2,8 +2,15 @@ import express from 'express';
 import { buildHealth } from '@glt/shared';
 import type { Db } from './db/database';
 import { profilesRouter } from './routes/profiles';
+import { reviewRouter } from './routes/review';
 
-export function createApp(db: Db) {
+export interface AppOptions {
+  /** Clock, injectable for tests. */
+  now?: () => Date;
+}
+
+export function createApp(db: Db, options: AppOptions = {}) {
+  const opts: Required<AppOptions> = { now: () => new Date(), ...options };
   const app = express();
   app.use(express.json());
 
@@ -11,6 +18,7 @@ export function createApp(db: Db) {
     res.json(buildHealth());
   });
 
+  app.use('/api/profiles/:profileId/review', reviewRouter(db, opts));
   app.use('/api/profiles', profilesRouter(db));
 
   return app;

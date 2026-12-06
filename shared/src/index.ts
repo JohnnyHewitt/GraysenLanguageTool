@@ -1,5 +1,9 @@
+export * from './answers';
 export * from './curriculum';
+export * from './feedback';
 export * from './profile';
+export * from './review';
+export * from './srs';
 
 export const APP_NAME = 'Graysen Language Tool';
 

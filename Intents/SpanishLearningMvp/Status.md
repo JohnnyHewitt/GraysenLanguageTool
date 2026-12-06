@@ -7,7 +7,7 @@
 | 2   | FoundryConnection     | Todo | 2h   |  | Integration risk |
 | 3   | DataLayerProfiles     | Done | 1.5h |  | node:sqlite, no native deps |
 | 4   | SeedCurriculum        | Done | 2h   |  | 400 words, 47 verbs, 7 topics; awaiting your spot-check |
-| 5   | VocabSRS              | Todo | 2h   |  |  |
+| 5   | VocabSRS              | Done | 2h   |  | SM-2 + accent-tolerant grading |
 | 6   | GrammarDrills         | Todo | 2h   |  |  |
 | 7   | ConversationTutor     | Todo | 2h   |  | Cost risk |
 | 8   | PronunciationPractice | Todo | 2h   |  | Speech risk |

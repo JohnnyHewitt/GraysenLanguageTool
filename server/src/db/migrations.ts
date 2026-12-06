@@ -86,6 +86,10 @@ export const MIGRATIONS: string[] = [
     summary TEXT NOT NULL
   );
   `,
+  `
+  ALTER TABLE cards ADD COLUMN created_at TEXT;
+  CREATE INDEX cards_due ON cards(profile_id, due_at);
+  `,
 ];
 
 export function currentVersion(db: DatabaseSync): number {

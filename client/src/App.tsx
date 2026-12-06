@@ -3,10 +3,14 @@ import { APP_NAME, type Profile } from '@glt/shared';
 import { fetchProfile } from './api';
 import { ProfilePicker } from './ProfilePicker';
 import { loadSelectedProfileId, saveSelectedProfileId } from './selectedProfile';
+import { VocabReview } from './VocabReview';
+
+type Screen = 'home' | 'vocab';
 
 export function App() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [restoring, setRestoring] = useState(() => loadSelectedProfileId() !== null);
+  const [screen, setScreen] = useState<Screen>('home');
 
   useEffect(() => {
     const id = loadSelectedProfileId();
@@ -19,24 +23,34 @@ export function App() {
 
   function select(p: Profile | null) {
     setProfile(p);
+    setScreen('home');
     saveSelectedProfileId(p?.id ?? null);
   }
 
-  return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', padding: '2rem', maxWidth: 640, margin: '0 auto' }}>
-      <h1>{APP_NAME}</h1>
-      {restoring ? (
-        <p>Loading…</p>
-      ) : profile ? (
-        <section>
-          <p>¡Hola, {profile.name}! 👋</p>
+  let content;
+  if (restoring) content = <p>Loading…</p>;
+  else if (!profile) content = <ProfilePicker onSelect={select} />;
+  else if (screen === 'vocab') content = <VocabReview profile={profile} onDone={() => setScreen('home')} />;
+  else
+    content = (
+      <section className="card">
+        <p className="prompt">¡Hola, {profile.name}! 👋</p>
+        <p className="muted">What would you like to practice?</p>
+        <div className="actions">
+          <button type="button" className="primary" onClick={() => setScreen('vocab')}>
+            Vocabulario
+          </button>
           <button type="button" onClick={() => select(null)}>
             Switch learner
           </button>
-        </section>
-      ) : (
-        <ProfilePicker onSelect={select} />
-      )}
+        </div>
+      </section>
+    );
+
+  return (
+    <main>
+      <h1>{APP_NAME}</h1>
+      {content}
     </main>
   );
 }
