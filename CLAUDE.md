@@ -55,7 +55,7 @@ If you notice something that could be improved (error handling, refactoring, log
 
 **Never:**
 - Read or modify `.env` files or secrets
-- Push to protected branches
+- Push to protected branches (exception: this project allows direct pushes to `main`; force pushes remain forbidden)
 - Merge pull requests
 - Delete resources or data
 - Run `sudo`, install packages, or access unrestricted network
