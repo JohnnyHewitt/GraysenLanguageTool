@@ -1,0 +1,192 @@
+[
+  { "infinitive": "hablar", "en": "to speak", "level": "A1" },
+  { "infinitive": "comer", "en": "to eat", "level": "A1" },
+  { "infinitive": "vivir", "en": "to live", "level": "A1" },
+  { "infinitive": "trabajar", "en": "to work", "level": "A1" },
+  { "infinitive": "estudiar", "en": "to study", "level": "A1" },
+  { "infinitive": "beber", "en": "to drink", "level": "A1" },
+  { "infinitive": "escribir", "en": "to write", "level": "A1", "participle": "escrito" },
+  { "infinitive": "leer", "en": "to read", "level": "A1" },
+  {
+    "infinitive": "ser",
+    "en": "to be",
+    "level": "A1",
+    "overrides": {
+      "present": ["soy", "eres", "es", "somos", "sois", "son"],
+      "preterite": ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
+      "imperfect": ["era", "eras", "era", "éramos", "erais", "eran"],
+      "present_subjunctive": ["sea", "seas", "sea", "seamos", "seáis", "sean"]
+    }
+  },
+  {
+    "infinitive": "estar",
+    "en": "to be",
+    "level": "A1",
+    "preteriteStem": "estuv",
+    "overrides": {
+      "present": ["estoy", "estás", "está", "estamos", "estáis", "están"],
+      "present_subjunctive": ["esté", "estés", "esté", "estemos", "estéis", "estén"]
+    }
+  },
+  {
+    "infinitive": "tener",
+    "en": "to have",
+    "level": "A1",
+    "stemChange": "e>ie",
+    "yoForm": "tengo",
+    "preteriteStem": "tuv",
+    "futureStem": "tendr"
+  },
+  {
+    "infinitive": "ir",
+    "en": "to go",
+    "level": "A1",
+    "overrides": {
+      "present": ["voy", "vas", "va", "vamos", "vais", "van"],
+      "preterite": ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
+      "imperfect": ["iba", "ibas", "iba", "íbamos", "ibais", "iban"],
+      "present_subjunctive": ["vaya", "vayas", "vaya", "vayamos", "vayáis", "vayan"]
+    }
+  },
+  {
+    "infinitive": "hacer",
+    "en": "to do, to make",
+    "level": "A1",
+    "yoForm": "hago",
+    "futureStem": "har",
+    "participle": "hecho",
+    "overrides": {
+      "preterite": ["hice", "hiciste", "hizo", "hicimos", "hicisteis", "hicieron"]
+    }
+  },
+  {
+    "infinitive": "querer",
+    "en": "to want",
+    "level": "A1",
+    "stemChange": "e>ie",
+    "preteriteStem": "quis",
+    "futureStem": "querr"
+  },
+  {
+    "infinitive": "poder",
+    "en": "to be able to",
+    "level": "A1",
+    "stemChange": "o>ue",
+    "preteriteStem": "pud",
+    "futureStem": "podr"
+  },
+  { "infinitive": "dormir", "en": "to sleep", "level": "A1", "stemChange": "o>ue" },
+  { "infinitive": "jugar", "en": "to play", "level": "A1", "stemChange": "u>ue" },
+  {
+    "infinitive": "ver",
+    "en": "to see",
+    "level": "A1",
+    "yoForm": "veo",
+    "participle": "visto",
+    "overrides": {
+      "present": ["veo", "ves", "ve", "vemos", "veis", "ven"],
+      "preterite": ["vi", "viste", "vio", "vimos", "visteis", "vieron"],
+      "imperfect": ["veía", "veías", "veía", "veíamos", "veíais", "veían"]
+    }
+  },
+
+  { "infinitive": "salir", "en": "to leave, to go out", "level": "A2", "yoForm": "salgo", "futureStem": "saldr" },
+  { "infinitive": "volver", "en": "to return", "level": "A2", "stemChange": "o>ue", "participle": "vuelto" },
+  { "infinitive": "pedir", "en": "to ask for, to order", "level": "A2", "stemChange": "e>i" },
+  {
+    "infinitive": "decir",
+    "en": "to say, to tell",
+    "level": "A2",
+    "stemChange": "e>i",
+    "yoForm": "digo",
+    "preteriteStem": "dij",
+    "futureStem": "dir",
+    "participle": "dicho"
+  },
+  {
+    "infinitive": "venir",
+    "en": "to come",
+    "level": "A2",
+    "stemChange": "e>ie",
+    "yoForm": "vengo",
+    "preteriteStem": "vin",
+    "futureStem": "vendr"
+  },
+  {
+    "infinitive": "poner",
+    "en": "to put",
+    "level": "A2",
+    "yoForm": "pongo",
+    "preteriteStem": "pus",
+    "futureStem": "pondr",
+    "participle": "puesto"
+  },
+  {
+    "infinitive": "saber",
+    "en": "to know",
+    "level": "A2",
+    "yoForm": "sé",
+    "preteriteStem": "sup",
+    "futureStem": "sabr",
+    "overrides": {
+      "present_subjunctive": ["sepa", "sepas", "sepa", "sepamos", "sepáis", "sepan"]
+    }
+  },
+  {
+    "infinitive": "dar",
+    "en": "to give",
+    "level": "A2",
+    "overrides": {
+      "present": ["doy", "das", "da", "damos", "dais", "dan"],
+      "preterite": ["di", "diste", "dio", "dimos", "disteis", "dieron"],
+      "present_subjunctive": ["dé", "des", "dé", "demos", "deis", "den"]
+    }
+  },
+  { "infinitive": "conocer", "en": "to know, to meet", "level": "A2" },
+  { "infinitive": "pensar", "en": "to think", "level": "A2", "stemChange": "e>ie" },
+  { "infinitive": "empezar", "en": "to begin", "level": "A2", "stemChange": "e>ie" },
+  { "infinitive": "buscar", "en": "to look for", "level": "A2" },
+  { "infinitive": "pagar", "en": "to pay", "level": "A2" },
+  { "infinitive": "llegar", "en": "to arrive", "level": "A2" },
+  { "infinitive": "traer", "en": "to bring", "level": "A2", "yoForm": "traigo", "preteriteStem": "traj" },
+
+  { "infinitive": "seguir", "en": "to follow, to continue", "level": "B1", "stemChange": "e>i" },
+  { "infinitive": "conseguir", "en": "to get, to achieve", "level": "B1", "stemChange": "e>i" },
+  { "infinitive": "elegir", "en": "to choose", "level": "B1", "stemChange": "e>i" },
+  { "infinitive": "construir", "en": "to build", "level": "B1" },
+  { "infinitive": "ofrecer", "en": "to offer", "level": "B1" },
+  {
+    "infinitive": "mantener",
+    "en": "to maintain",
+    "level": "B1",
+    "stemChange": "e>ie",
+    "yoForm": "mantengo",
+    "preteriteStem": "mantuv",
+    "futureStem": "mantendr"
+  },
+  { "infinitive": "sugerir", "en": "to suggest", "level": "B1", "stemChange": "e>ie" },
+  { "infinitive": "recomendar", "en": "to recommend", "level": "B1", "stemChange": "e>ie" },
+
+  {
+    "infinitive": "proponer",
+    "en": "to propose",
+    "level": "B2",
+    "yoForm": "propongo",
+    "preteriteStem": "propus",
+    "futureStem": "propondr",
+    "participle": "propuesto"
+  },
+  {
+    "infinitive": "suponer",
+    "en": "to suppose",
+    "level": "B2",
+    "yoForm": "supongo",
+    "preteriteStem": "supus",
+    "futureStem": "supondr",
+    "participle": "supuesto"
+  },
+  { "infinitive": "exigir", "en": "to demand", "level": "B2" },
+  { "infinitive": "convencer", "en": "to convince", "level": "B2" },
+  { "infinitive": "advertir", "en": "to warn", "level": "B2", "stemChange": "e>ie" },
+  { "infinitive": "disminuir", "en": "to decrease", "level": "B2" }
+]

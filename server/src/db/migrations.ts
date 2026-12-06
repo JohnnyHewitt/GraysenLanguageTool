@@ -61,6 +61,31 @@ export const MIGRATIONS: string[] = [
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
   `,
+  `
+  CREATE TABLE vocab_items (
+    es TEXT PRIMARY KEY,
+    level TEXT NOT NULL CHECK (level IN ('A1', 'A2', 'B1', 'B2')),
+    en_json TEXT NOT NULL,
+    pos TEXT NOT NULL,
+    gender TEXT CHECK (gender IN ('m', 'f'))
+  );
+  CREATE INDEX vocab_items_level ON vocab_items(level);
+
+  CREATE TABLE verbs (
+    infinitive TEXT PRIMARY KEY,
+    level TEXT NOT NULL CHECK (level IN ('A1', 'A2', 'B1', 'B2')),
+    en TEXT NOT NULL,
+    spec_json TEXT NOT NULL
+  );
+
+  CREATE TABLE grammar_topics (
+    id TEXT PRIMARY KEY,
+    level TEXT NOT NULL CHECK (level IN ('A1', 'A2', 'B1', 'B2')),
+    tense TEXT NOT NULL,
+    title TEXT NOT NULL,
+    summary TEXT NOT NULL
+  );
+  `,
 ];
 
 export function currentVersion(db: DatabaseSync): number {

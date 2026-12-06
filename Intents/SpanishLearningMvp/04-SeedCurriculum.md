@@ -18,5 +18,8 @@
 
 ## Outcome (fill after Iterate)
 - **Actual Time**:
-- **Result**:
+- **Result**: Seed JSON in `server/src/curriculum/data/`: 400 vocab items (100 per level, nouns with gender, multiple accepted English glosses), 47 drill verbs with conjugation metadata (stem change, irregular yo, strong preterite stem, future stem, participle, full overrides only where rules can't derive forms), 7 tense topics (A1 present; A2 preterite, imperfect; B1 future, conditional, present perfect; B2 present subjunctive). `validateCurriculum` in `shared/`. Idempotent upsert loader runs on server start (migration 2 adds `vocab_items`, `verbs`, `grammar_topics`). Verified on the existing dev DB. 23 tests pass.
 - **Follow-ups**:
+  - Deviation: no example sentences in the seed — per the "seed + AI expansion" decision, examples will be generated on demand and cached (needs intent 02).
+  - Conjugation engine (applies the verb metadata) is part of intent 06.
+  - **Awaiting user spot-check** of the JSON files.

@@ -1,3 +1,4 @@
+export * from './curriculum';
 export * from './profile';
 
 export const APP_NAME = 'Graysen Language Tool';

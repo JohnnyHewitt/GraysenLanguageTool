@@ -1,0 +1,51 @@
+[
+  {
+    "id": "a1-present",
+    "level": "A1",
+    "tense": "present",
+    "title": "Present tense",
+    "summary": "What you do now or usually: hablo, comes, vive. Start with regular -ar/-er/-ir verbs, then the everyday irregulars ser, estar, tener, ir, and hacer."
+  },
+  {
+    "id": "a2-preterite",
+    "level": "A2",
+    "tense": "preterite",
+    "title": "Preterite (simple past)",
+    "summary": "Finished actions at a specific time: ayer comí, fuimos a la playa. Watch the spelling changes (busqué, llegué, empecé) and strong stems (tuve, hice, dije)."
+  },
+  {
+    "id": "a2-imperfect",
+    "level": "A2",
+    "tense": "imperfect",
+    "title": "Imperfect (ongoing past)",
+    "summary": "Background, habits, and descriptions in the past: cuando era niño, jugaba mucho. Only three irregulars: ser (era), ir (iba), ver (veía)."
+  },
+  {
+    "id": "b1-future",
+    "level": "B1",
+    "tense": "future",
+    "title": "Simple future",
+    "summary": "What will happen: mañana hablaré con ella. Add endings to the whole infinitive; a few verbs use short stems (tendré, haré, diré, podré)."
+  },
+  {
+    "id": "b1-conditional",
+    "level": "B1",
+    "tense": "conditional",
+    "title": "Conditional",
+    "summary": "What would happen, and polite requests: me gustaría un café. Same stems as the future, with -ía endings."
+  },
+  {
+    "id": "b1-present-perfect",
+    "level": "B1",
+    "tense": "present_perfect",
+    "title": "Present perfect",
+    "summary": "Have done: he comido, ¿has visto la película? Use haber plus the past participle; learn the irregular participles (hecho, dicho, visto, escrito, vuelto, puesto)."
+  },
+  {
+    "id": "b2-present-subjunctive",
+    "level": "B2",
+    "tense": "present_subjunctive",
+    "title": "Present subjunctive",
+    "summary": "Wishes, doubts, emotions, and recommendations: quiero que vengas, es importante que estudies. Built from the yo form with the opposite vowel (hable, coma, tenga)."
+  }
+]

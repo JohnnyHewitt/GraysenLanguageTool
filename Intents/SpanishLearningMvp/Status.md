@@ -6,7 +6,7 @@
 | 1   | WorkspaceScaffold     | Done | 1.5h |  | Switched to pnpm 12.18 |
 | 2   | FoundryConnection     | Todo | 2h   |  | Integration risk |
 | 3   | DataLayerProfiles     | Done | 1.5h |  | node:sqlite, no native deps |
-| 4   | SeedCurriculum        | Todo | 2h   |  |  |
+| 4   | SeedCurriculum        | Done | 2h   |  | 400 words, 47 verbs, 7 topics; awaiting your spot-check |
 | 5   | VocabSRS              | Todo | 2h   |  |  |
 | 6   | GrammarDrills         | Todo | 2h   |  |  |
 | 7   | ConversationTutor     | Todo | 2h   |  | Cost risk |
