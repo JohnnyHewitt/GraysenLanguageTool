@@ -3,7 +3,7 @@
 ## Intents
 | No. | Name | Status | Est. | Actual | Notes |
 |----:|------|--------|-----:|-------:|-------|
-| 1   | WorkspaceScaffold     | Todo | 1.5h |  |  |
+| 1   | WorkspaceScaffold     | Done | 1.5h |  | Switched to pnpm 12.18 |
 | 2   | FoundryConnection     | Todo | 2h   |  | Integration risk |
 | 3   | DataLayerProfiles     | Todo | 1.5h |  |  |
 | 4   | SeedCurriculum        | Todo | 2h   |  |  |

@@ -21,5 +21,5 @@
 
 ## Outcome (fill after Iterate)
 - **Actual Time**:
-- **Result**:
-- **Follow-ups**:
+- **Result**: pnpm workspaces (shared/server/client). `pnpm build`, `pnpm test` (5 tests), `pnpm lint` pass. `pnpm dev` verified: `/api/health` reachable through the Vite proxy on :5173. Server bundled with tsup (`server/tsup.config.ts`, bundles `@glt/shared`). esbuild install script allowed via `allowBuilds` in `pnpm-workspace.yaml`.
+- **Follow-ups**: `.env.example` could not be created (blocked by `.env.*` read-deny rule); env vars documented in README instead.

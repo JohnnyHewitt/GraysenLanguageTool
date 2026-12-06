@@ -7,7 +7,7 @@ AI-assisted Spanish learning tool using progressive, encouraging training method
 
 ## Project Structure
 
-- **Source code**: npm workspaces
+- **Source code**: pnpm workspaces
   - `client/` — Vite + React + TypeScript UI
   - `server/` — Node + Express API (Foundry AI calls, SQLite persistence)
   - `shared/` — shared TypeScript types
@@ -22,19 +22,19 @@ AI-assisted Spanish learning tool using progressive, encouraging training method
 - **AI provider**: Foundry (existing license). AI calls only from `server/`, never from the client
 - **Storage**: SQLite on the server (learner profiles, SRS state, streaks, levels)
 - **Speech**: Browser Web Speech API (recognition + text-to-speech)
-- **Build**: `npm run build`
-- **Test**: `npm test`
-- **Package manager**: npm
+- **Build**: `pnpm build`
+- **Test**: `pnpm test`
+- **Package manager**: pnpm 12.18 (workspaces in `pnpm-workspace.yaml`)
 
 ## Build & Test Entry Points
 
 These are the approved commands. Do not invent alternatives.
 
-- Build: `npm run build`
-- Test: `npm test`
-- Lint: `npm run lint`
-
-> Not yet created — the first intent scaffolds these scripts.
+- Install: `pnpm install`
+- Dev: `pnpm dev` (API on :3001, web app on :5173 with `/api` proxy)
+- Build: `pnpm build`
+- Test: `pnpm test`
+- Lint: `pnpm lint`
 
 ## Intent Management
 

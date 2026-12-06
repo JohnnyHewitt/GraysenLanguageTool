@@ -25,7 +25,7 @@ secrets/
 Thumbs.db
 
 # Dependencies (uncomment as needed for your stack)
-# node_modules/
+node_modules/
 # vendor/
 # __pycache__/
 # *.pyc
@@ -35,11 +35,17 @@ Thumbs.db
 # obj/
 
 # Build outputs (uncomment as needed)
-# dist/
+dist/
 # build/
 # out/
 # *.o
 # *.exe
+
+# Local database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # Logs
 *.log

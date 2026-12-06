@@ -7,15 +7,27 @@ learners from A1 through B2.
 
 ## Getting Started
 
-> Setup instructions will be added once the project is scaffolded.
+Prerequisites:
+- Node.js 22+ and pnpm 12.18 (`npm install -g pnpm@12.18`)
+- A Foundry license
 
-Prerequisites (planned):
-- Node.js (LTS) and npm
-- A Foundry license, with credentials set in a local `.env` file
+1. `pnpm install`
+2. Create a `.env` file at the repo root (never commit it):
+
+   ```
+   PORT=3001
+   FOUNDRY_ENDPOINT=
+   FOUNDRY_API_KEY=
+   FOUNDRY_MODEL_CHEAP=
+   FOUNDRY_MODEL_STRONG=
+   ```
 
 ## Usage
 
-> Coming soon. Planned: `npm install`, then `npm run dev`.
+- `pnpm dev` — starts the API (http://localhost:3001) and the web app (http://localhost:5173)
+- `pnpm build` — type-checks and builds all workspaces
+- `pnpm test` — runs all tests
+- `pnpm lint` — lints the repo
 
 ## Development
 
