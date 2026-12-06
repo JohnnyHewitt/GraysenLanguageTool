@@ -1,3 +1,4 @@
+import path from 'node:path';
 import express from 'express';
 import { buildHealth } from '@glt/shared';
 import type { AiClient } from './ai/types';
@@ -17,6 +18,8 @@ export interface AppOptions {
   ai?: AiClient | null;
   /** What /api/ai/status reports. */
   aiStatus?: AiStatus;
+  /** Built web app to serve (production). Omitted in dev, where Vite serves the client. */
+  clientDir?: string | null;
 }
 
 export function createApp(db: Db, options: AppOptions = {}) {
@@ -24,6 +27,7 @@ export function createApp(db: Db, options: AppOptions = {}) {
     now: () => new Date(),
     ai: null,
     aiStatus: { configured: Boolean(options.ai) },
+    clientDir: null,
     ...options,
   };
   const app = express();
@@ -40,6 +44,18 @@ export function createApp(db: Db, options: AppOptions = {}) {
   app.use('/api/profiles/:profileId/conversations', conversationsRouter(db, opts.ai));
   app.use('/api/profiles/:profileId', placementRouter(db));
   app.use('/api/profiles', profilesRouter(db));
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Not found' });
+  });
+
+  if (opts.clientDir) {
+    const indexHtml = path.join(opts.clientDir, 'index.html');
+    app.use(express.static(opts.clientDir));
+    // Single-page app: any other GET returns the app shell.
+    app.get('*', (_req, res) => {
+      res.sendFile(indexHtml);
+    });
+  }
 
   return app;
 }

@@ -1,0 +1,77 @@
+# Build, test, and deploy to Azure App Service (Linux, Node 24).
+#
+# Requires the repository secret AZURE_WEBAPP_PUBLISH_PROFILE (Web App → Overview → Download publish profile).
+# Runtime settings (FOUNDRY_*, DB_PATH) live in the Web App's environment variables, not here.
+
+name: Deploy to Azure
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-azure
+  cancel-in-progress: false
+
+env:
+  AZURE_WEBAPP_NAME: graysenlanguage
+  NODE_VERSION: '24'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4 # version comes from "packageManager" in package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+      # The server bundles all its dependencies, so the package is just built output — no npm install on Azure.
+      - name: Assemble deploy package
+        run: |
+          mkdir -p deploy/server deploy/client
+          cp -r server/dist deploy/server/dist
+          cp -r client/dist deploy/client/dist
+          cat > deploy/package.json <<'EOF'
+          {
+            "name": "graysen-language-tool",
+            "private": true,
+            "type": "module",
+            "scripts": { "start": "node server/dist/index.js" }
+          }
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: deploy
+          include-hidden-files: false
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.webapp-url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+          path: deploy
+
+      - id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: deploy

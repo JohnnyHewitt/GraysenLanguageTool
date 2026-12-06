@@ -13,6 +13,7 @@
 | 8   | PronunciationPractice | Done | 2h   |  | Needs your mic check in Chrome/Edge |
 | 9   | PlacementCheck        | Done | 1.5h |  | Adaptive 12-question quiz + manual override |
 | 10  | DailySessionLoop      | Todo | 2h   |  | Meets MVP DoD |
+| 11  | AzureDeployment       | In Progress | 2h |  | App Service `graysenlanguage` (Linux, Node 24), GitHub Actions |
 
 > Claude may update **Status** column. Human owns **Actual** column.
 

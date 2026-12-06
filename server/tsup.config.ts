@@ -5,6 +5,12 @@ export default defineConfig({
   format: ['esm'],
   outDir: 'dist',
   clean: true,
-  // @glt/shared ships TypeScript source, so bundle it into the server output.
-  noExternal: ['@glt/shared'],
+  platform: 'node',
+  target: 'node22',
+  // Bundle every dependency so the deployed server is one file and Azure never runs npm install.
+  noExternal: [/.*/],
+  // Bundled CommonJS packages (express) call require(); give the ESM bundle one.
+  banner: {
+    js: "import { createRequire as __glt_createRequire } from 'node:module'; const require = __glt_createRequire(import.meta.url);",
+  },
 });

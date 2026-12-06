@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createFoundryAi, loadFoundryConfig } from './ai/foundry';
 import { createApp } from './app';
 import { seedCurriculum } from './curriculum/seed';
@@ -6,6 +9,8 @@ import type { AiStatus } from './routes/ai';
 
 const port = Number(process.env.PORT ?? 3001);
 const dbPath = process.env.DB_PATH ?? 'data/glt.db';
+// server/dist/index.js (or server/src/index.ts in dev) → <root>/client/dist
+const clientDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
 
 const db = openDatabase(dbPath);
 const seeded = seedCurriculum(db);
@@ -26,6 +31,9 @@ if (foundry.ok) {
   );
 }
 
-createApp(db, { ai, aiStatus }).listen(port, () => {
-  console.log(`Server listening on http://localhost:${port} (db: ${dbPath})`);
+const serveClient = existsSync(path.join(clientDir, 'index.html'));
+createApp(db, { ai, aiStatus, clientDir: serveClient ? clientDir : null }).listen(port, () => {
+  console.log(
+    `Server listening on http://localhost:${port} (db: ${dbPath}${serveClient ? `, web app: ${clientDir}` : ''})`,
+  );
 });
