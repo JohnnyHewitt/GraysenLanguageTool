@@ -48,4 +48,4 @@ See `/brain` command for the BRAIN workflow.
 - **Teaching style**: progressive and encouraging — gentle corrections, positive reinforcement
 - **Keep AI costs low**: cheaper models for grading/drills, stronger model only where needed (conversation)
 - **Personal/family use only**: runs locally, no public deployment
-- **Secrets**: Foundry credentials live in `.env` (gitignored); Claude must not read or modify it
+- **Settings/secrets**: all settings live in `.env` at the repo root (gitignored, loaded by the server via `--env-file-if-exists`). Claude must not read or modify `.env`; document every variable in `example.env`

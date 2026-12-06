@@ -12,15 +12,7 @@ Prerequisites:
 - A Foundry license
 
 1. `pnpm install`
-2. Create a `.env` file at the repo root (never commit it):
-
-   ```
-   PORT=3001
-   FOUNDRY_ENDPOINT=
-   FOUNDRY_API_KEY=
-   FOUNDRY_MODEL_CHEAP=
-   FOUNDRY_MODEL_STRONG=
-   ```
+2. Copy [`example.env`](example.env) to `.env` at the repo root and fill in the values. `.env` is gitignored, so never commit it.
 
 ## Usage
 
