@@ -11,7 +11,7 @@
 | 6   | GrammarDrills         | Done | 2h   |  | AI tip waits on 02; works without it |
 | 7   | ConversationTutor     | Todo | 2h   |  | Cost risk |
 | 8   | PronunciationPractice | Done | 2h   |  | Needs your mic check in Chrome/Edge |
-| 9   | PlacementCheck        | Todo | 1.5h |  |  |
+| 9   | PlacementCheck        | Done | 1.5h |  | Adaptive 12-question quiz + manual override |
 | 10  | DailySessionLoop      | Todo | 2h   |  | Meets MVP DoD |
 
 > Claude may update **Status** column. Human owns **Actual** column.

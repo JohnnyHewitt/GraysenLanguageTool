@@ -171,7 +171,51 @@ input {
   color: inherit;
 }
 
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.option {
+  text-align: left;
+  padding: 0.75rem 1rem;
+}
+
+.option.correct {
+  background: var(--good-bg);
+  color: var(--good);
+  border-color: var(--good);
+  opacity: 1;
+}
+
+.option.wrong {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-color: var(--bad);
+  opacity: 1;
+}
+
+.banner {
+  background: var(--near-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+}
+
+select {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+}
+
 .actions {
+  align-items: center;
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;

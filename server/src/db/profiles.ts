@@ -36,6 +36,11 @@ export function findProfileByName(db: Db, name: string): Profile | null {
   return row ? toProfile(row) : null;
 }
 
+export function setProfileLevel(db: Db, id: number, level: CefrLevel): Profile | null {
+  db.prepare('UPDATE profiles SET level = ? WHERE id = ?').run(level, id);
+  return getProfile(db, id);
+}
+
 export function createProfile(db: Db, name: string): Profile {
   const result = db.prepare('INSERT INTO profiles (name) VALUES (?)').run(name.trim());
   return getProfile(db, Number(result.lastInsertRowid))!;

@@ -3,6 +3,7 @@ export * from './conjugate';
 export * from './curriculum';
 export * from './drills';
 export * from './feedback';
+export * from './placement';
 export * from './profile';
 export * from './pronunciation';
 export * from './review';

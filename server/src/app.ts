@@ -3,6 +3,7 @@ import { buildHealth } from '@glt/shared';
 import type { AiClient } from './ai/types';
 import type { Db } from './db/database';
 import { drillsRouter } from './routes/drills';
+import { placementRouter } from './routes/placement';
 import { profilesRouter } from './routes/profiles';
 import { pronunciationRouter } from './routes/pronunciation';
 import { reviewRouter } from './routes/review';
@@ -26,6 +27,7 @@ export function createApp(db: Db, options: AppOptions = {}) {
   app.use('/api/profiles/:profileId/review', reviewRouter(db, opts));
   app.use('/api/profiles/:profileId/pronunciation', pronunciationRouter(db));
   app.use('/api/profiles/:profileId/drills', drillsRouter(db, opts.ai));
+  app.use('/api/profiles/:profileId', placementRouter(db));
   app.use('/api/profiles', profilesRouter(db));
 
   return app;

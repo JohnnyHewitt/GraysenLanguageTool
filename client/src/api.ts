@@ -1,8 +1,11 @@
 import type {
+  CefrLevel,
   DrillAnswerRequest,
   DrillAnswerResponse,
   DrillSet,
   HealthResponse,
+  PlacementAnswerResponse,
+  PlacementQuestion,
   Profile,
   PronunciationItem,
   ReviewQueue,
@@ -37,7 +40,24 @@ export const createProfile = (name: string) => postJson<Profile>('/api/profiles'
 export const fetchReviewQueue = (profileId: number) => getJson<ReviewQueue>(`/api/profiles/${profileId}/review`);
 export const submitReview = (profileId: number, cardId: number, answer: string) =>
   postJson<SubmitAnswerResponse>(`/api/profiles/${profileId}/review/${cardId}`, { answer });
-export const fetchDrills = (profileId: number) => getJson<DrillSet>(`/api/profiles/${profileId}/drills`);
+export async function putJson<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(path, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return parse<T>(res, path);
+}
+
+export const setLevel = (profileId: number, level: CefrLevel) =>
+  putJson<Profile>(`/api/profiles/${profileId}/level`, { level });
+export const fetchPlacementQuestion = (profileId: number, level: CefrLevel, exclude: string[]) =>
+  getJson<PlacementQuestion>(
+    `/api/profiles/${profileId}/placement/question?level=${level}&exclude=${encodeURIComponent(exclude.join(','))}`,
+  );
+export const answerPlacement = (profileId: number, questionId: string, choice: string) =>
+  postJson<PlacementAnswerResponse>(`/api/profiles/${profileId}/placement/answer`, { questionId, choice });
+export const fetchDrills =(profileId: number) => getJson<DrillSet>(`/api/profiles/${profileId}/drills`);
 export const submitDrill = (profileId: number, body: DrillAnswerRequest) =>
   postJson<DrillAnswerResponse>(`/api/profiles/${profileId}/drills/answer`, body);
 export const fetchPronunciationItems = (profileId: number) =>
