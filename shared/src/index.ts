@@ -2,6 +2,7 @@ export * from './answers';
 export * from './curriculum';
 export * from './feedback';
 export * from './profile';
+export * from './pronunciation';
 export * from './review';
 export * from './srs';
 

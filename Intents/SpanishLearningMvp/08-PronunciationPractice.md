@@ -19,5 +19,5 @@
 
 ## Outcome (fill after Iterate)
 - **Actual Time**:
-- **Result**:
-- **Follow-ups**:
+- **Result**: Lenient scoring in `shared/src/pronunciation.ts` (case/punctuation/accent-insensitive similarity over all recognizer alternatives; great ≥ 85, good ≥ 60). Server picks practice words, preferring words already met in vocab review (`GET /api/profiles/:id/pronunciation?count=`). Client `speech.ts` wraps Web Speech (es-ES TTS at normal and slow speed, one-shot recognition with 5 alternatives, friendly mic-permission / no-speech handling). Practice screen: Listen / Slowly / Speak / Try again / Skip, encouraging tiered feedback with "I heard: …", end summary. Fallbacks: TTS-only mode when recognition is missing; message pointing to Chrome/Edge when neither exists. 59 tests pass.
+- **Follow-ups**: **Needs a manual check in Chrome/Edge with a microphone** (can't be automated here). Attempts are not persisted yet — intent 10 can record them in the session summary.

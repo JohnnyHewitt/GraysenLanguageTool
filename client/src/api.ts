@@ -1,4 +1,4 @@
-import type { HealthResponse, Profile, ReviewQueue, SubmitAnswerResponse } from '@glt/shared';
+import type { HealthResponse, Profile, PronunciationItem, ReviewQueue, SubmitAnswerResponse } from '@glt/shared';
 
 async function parse<T>(res: Response, path: string): Promise<T> {
   if (!res.ok) {
@@ -28,6 +28,8 @@ export const createProfile = (name: string) => postJson<Profile>('/api/profiles'
 export const fetchReviewQueue = (profileId: number) => getJson<ReviewQueue>(`/api/profiles/${profileId}/review`);
 export const submitReview = (profileId: number, cardId: number, answer: string) =>
   postJson<SubmitAnswerResponse>(`/api/profiles/${profileId}/review/${cardId}`, { answer });
+export const fetchPronunciationItems = (profileId: number) =>
+  getJson<{ items: PronunciationItem[] }>(`/api/profiles/${profileId}/pronunciation`);
 
 export function describeHealth(health: HealthResponse | null, error: string | null): string {
   if (error) return `Server unreachable: ${error}`;

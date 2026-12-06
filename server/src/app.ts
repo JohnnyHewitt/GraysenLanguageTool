@@ -2,6 +2,7 @@ import express from 'express';
 import { buildHealth } from '@glt/shared';
 import type { Db } from './db/database';
 import { profilesRouter } from './routes/profiles';
+import { pronunciationRouter } from './routes/pronunciation';
 import { reviewRouter } from './routes/review';
 
 export interface AppOptions {
@@ -19,6 +20,7 @@ export function createApp(db: Db, options: AppOptions = {}) {
   });
 
   app.use('/api/profiles/:profileId/review', reviewRouter(db, opts));
+  app.use('/api/profiles/:profileId/pronunciation', pronunciationRouter(db));
   app.use('/api/profiles', profilesRouter(db));
 
   return app;

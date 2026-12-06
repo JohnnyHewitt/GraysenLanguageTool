@@ -10,7 +10,7 @@
 | 5   | VocabSRS              | Done | 2h   |  | SM-2 + accent-tolerant grading |
 | 6   | GrammarDrills         | Todo | 2h   |  |  |
 | 7   | ConversationTutor     | Todo | 2h   |  | Cost risk |
-| 8   | PronunciationPractice | Todo | 2h   |  | Speech risk |
+| 8   | PronunciationPractice | Done | 2h   |  | Needs your mic check in Chrome/Edge |
 | 9   | PlacementCheck        | Todo | 1.5h |  |  |
 | 10  | DailySessionLoop      | Todo | 2h   |  | Meets MVP DoD |
 
