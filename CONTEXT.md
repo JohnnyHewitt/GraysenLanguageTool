@@ -8,3 +8,13 @@
 ## Begin (raw)
 <!-- Captured 2026-12-05. Do not edit or reinterpret. -->
 This project will be a tool for teaching spanish, it needs to use AI to help in the learning process and should use progressive encouraging training methods and drills.
+
+## Refine
+- Toolchain: Web app, TypeScript + React (Vite), Node/Express API
+- AI provider: Foundry (existing license)
+- Learners: mixed levels A1→B2
+- MVP: spaced-repetition vocab, AI conversation, grammar/conjugation drills, pronunciation
+- Layout: npm workspaces (client/, server/, shared/)
+- Storage: SQLite on server
+- Speech: browser Web Speech API
+- Constraints: keep AI costs low; personal/family use only
