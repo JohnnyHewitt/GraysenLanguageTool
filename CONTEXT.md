@@ -19,7 +19,7 @@ AI-assisted Spanish learning tool using progressive, encouraging training method
 
 - **Language**: TypeScript
 - **Framework**: React (Vite) frontend, Express backend
-- **AI provider**: Foundry (existing license). AI calls only from `server/`, never from the client
+- **AI provider**: Claude on Microsoft Foundry via `@anthropic-ai/foundry-sdk` (cheap tier `claude-haiku-5-5`, strong tier `claude-sonnet-5-5`). AI calls only from `server/`, never from the client; features use the `AiClient` interface in `server/src/ai/types.ts` and must work when AI is off
 - **Storage**: SQLite on the server via built-in `node:sqlite` (learner profiles, SRS state, streaks, levels). DB file `server/data/glt.db` (override with `DB_PATH`). Migrations are append-only in `server/src/db/migrations.ts`
 - **Speech**: Browser Web Speech API (recognition + text-to-speech)
 - **Build**: `pnpm build`

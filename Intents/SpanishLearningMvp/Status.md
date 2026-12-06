@@ -4,7 +4,7 @@
 | No. | Name | Status | Est. | Actual | Notes |
 |----:|------|--------|-----:|-------:|-------|
 | 1   | WorkspaceScaffold     | Done | 1.5h |  | Switched to pnpm 12.18 |
-| 2   | FoundryConnection     | Todo | 2h   |  | Integration risk |
+| 2   | FoundryConnection     | Done | 2h   |  | Haiku live; Sonnet deployment pending |
 | 3   | DataLayerProfiles     | Done | 1.5h |  | node:sqlite, no native deps |
 | 4   | SeedCurriculum        | Done | 2h   |  | 400 words, 47 verbs, 7 topics; awaiting your spot-check |
 | 5   | VocabSRS              | Done | 2h   |  | SM-2 + accent-tolerant grading |

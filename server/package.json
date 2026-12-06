@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@anthropic-ai/foundry-sdk": "^1.1.1",
     "@glt/shared": "workspace:*",
     "express": "^4.21.2"
   },
