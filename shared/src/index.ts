@@ -1,3 +1,5 @@
+export * from './profile';
+
 export const APP_NAME = 'Graysen Language Tool';
 
 export interface HealthResponse {

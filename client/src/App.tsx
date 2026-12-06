@@ -1,21 +1,42 @@
 import { useEffect, useState } from 'react';
-import { APP_NAME, type HealthResponse } from '@glt/shared';
-import { describeHealth, fetchHealth } from './api';
+import { APP_NAME, type Profile } from '@glt/shared';
+import { fetchProfile } from './api';
+import { ProfilePicker } from './ProfilePicker';
+import { loadSelectedProfileId, saveSelectedProfileId } from './selectedProfile';
 
 export function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [restoring, setRestoring] = useState(() => loadSelectedProfileId() !== null);
 
   useEffect(() => {
-    fetchHealth()
-      .then(setHealth)
-      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
+    const id = loadSelectedProfileId();
+    if (id === null) return;
+    fetchProfile(id)
+      .then(setProfile)
+      .catch(() => saveSelectedProfileId(null))
+      .finally(() => setRestoring(false));
   }, []);
 
+  function select(p: Profile | null) {
+    setProfile(p);
+    saveSelectedProfileId(p?.id ?? null);
+  }
+
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', padding: '2rem' }}>
+    <main style={{ fontFamily: 'system-ui, sans-serif', padding: '2rem', maxWidth: 640, margin: '0 auto' }}>
       <h1>{APP_NAME}</h1>
-      <p>{describeHealth(health, error)}</p>
+      {restoring ? (
+        <p>Loading…</p>
+      ) : profile ? (
+        <section>
+          <p>¡Hola, {profile.name}! 👋</p>
+          <button type="button" onClick={() => select(null)}>
+            Switch learner
+          </button>
+        </section>
+      ) : (
+        <ProfilePicker onSelect={select} />
+      )}
     </main>
   );
 }

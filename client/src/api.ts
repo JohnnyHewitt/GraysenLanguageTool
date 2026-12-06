@@ -1,12 +1,30 @@
-import type { HealthResponse } from '@glt/shared';
+import type { HealthResponse, Profile } from '@glt/shared';
 
-export async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`${path} failed: ${res.status}`);
+async function parse<T>(res: Response, path: string): Promise<T> {
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(body?.error ?? `${path} failed: ${res.status}`);
+  }
   return (await res.json()) as T;
 }
 
+export async function getJson<T>(path: string): Promise<T> {
+  return parse<T>(await fetch(path), path);
+}
+
+export async function postJson<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return parse<T>(res, path);
+}
+
 export const fetchHealth = () => getJson<HealthResponse>('/api/health');
+export const fetchProfiles = () => getJson<Profile[]>('/api/profiles');
+export const fetchProfile = (id: number) => getJson<Profile>(`/api/profiles/${id}`);
+export const createProfile = (name: string) => postJson<Profile>('/api/profiles', { name });
 
 export function describeHealth(health: HealthResponse | null, error: string | null): string {
   if (error) return `Server unreachable: ${error}`;

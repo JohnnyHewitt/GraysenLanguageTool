@@ -19,5 +19,5 @@
 
 ## Outcome (fill after Iterate)
 - **Actual Time**:
-- **Result**:
-- **Follow-ups**:
+- **Result**: Built-in `node:sqlite` (no native deps), loaded via `createRequire` in `server/src/db/sqlite.ts` because Vite 5 can't resolve it. Append-only migrations tracked in `PRAGMA user_version`. Tables: profiles, cards, reviews, sessions, ai_cache, usage. Profile API (`GET/POST /api/profiles`, `GET /api/profiles/:id`) + picker UI; selection remembered in localStorage. DB at `server/data/glt.db` (override with `DB_PATH`). Persistence across restart verified. 16 tests pass.
+- **Follow-ups**: Persisting AI usage deferred to intent 02 (not done yet). Node prints an `ExperimentalWarning` for SQLite — harmless. A `PersistCheck` profile exists in the local dev DB from verification.

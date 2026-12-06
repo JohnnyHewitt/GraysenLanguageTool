@@ -5,7 +5,7 @@
 |----:|------|--------|-----:|-------:|-------|
 | 1   | WorkspaceScaffold     | Done | 1.5h |  | Switched to pnpm 12.18 |
 | 2   | FoundryConnection     | Todo | 2h   |  | Integration risk |
-| 3   | DataLayerProfiles     | Todo | 1.5h |  |  |
+| 3   | DataLayerProfiles     | Done | 1.5h |  | node:sqlite, no native deps |
 | 4   | SeedCurriculum        | Todo | 2h   |  |  |
 | 5   | VocabSRS              | Todo | 2h   |  |  |
 | 6   | GrammarDrills         | Todo | 2h   |  |  |

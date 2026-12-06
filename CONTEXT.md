@@ -20,7 +20,7 @@ AI-assisted Spanish learning tool using progressive, encouraging training method
 - **Language**: TypeScript
 - **Framework**: React (Vite) frontend, Express backend
 - **AI provider**: Foundry (existing license). AI calls only from `server/`, never from the client
-- **Storage**: SQLite on the server (learner profiles, SRS state, streaks, levels)
+- **Storage**: SQLite on the server via built-in `node:sqlite` (learner profiles, SRS state, streaks, levels). DB file `server/data/glt.db` (override with `DB_PATH`). Migrations are append-only in `server/src/db/migrations.ts`
 - **Speech**: Browser Web Speech API (recognition + text-to-speech)
 - **Build**: `pnpm build`
 - **Test**: `pnpm test`
