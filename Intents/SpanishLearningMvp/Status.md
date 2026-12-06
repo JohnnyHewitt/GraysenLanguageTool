@@ -1,0 +1,22 @@
+# Status — Spanish Learning MVP
+
+## Intents
+| No. | Name | Status | Est. | Actual | Notes |
+|----:|------|--------|-----:|-------:|-------|
+| 1   | WorkspaceScaffold     | Todo | 1.5h |  |  |
+| 2   | FoundryConnection     | Todo | 2h   |  | Integration risk |
+| 3   | DataLayerProfiles     | Todo | 1.5h |  |  |
+| 4   | SeedCurriculum        | Todo | 2h   |  |  |
+| 5   | VocabSRS              | Todo | 2h   |  |  |
+| 6   | GrammarDrills         | Todo | 2h   |  |  |
+| 7   | ConversationTutor     | Todo | 2h   |  | Cost risk |
+| 8   | PronunciationPractice | Todo | 2h   |  | Speech risk |
+| 9   | PlacementCheck        | Todo | 1.5h |  |  |
+| 10  | DailySessionLoop      | Todo | 2h   |  | Meets MVP DoD |
+
+> Claude may update **Status** column. Human owns **Actual** column.
+
+## Project State
+- **Status**: Active
+- **Reason**:
+- **Revisit trigger**:
